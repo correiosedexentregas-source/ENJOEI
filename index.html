@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Informe seu e-mail</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5; /* ✏️ COR DO FUNDO */
+        color: #111;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* FAIXA ROXA COM A LOGO NO MEIO */
+      .header {
+        background: #4a0a5e; /* ✏️ COR DA FAIXA */
+        padding: 14px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 76px;
+      }
+      .header img {
+        height: 48px; /* ✏️ TAMANHO DA LOGO */
+        display: block;
+      }
+
+      /* CARTÃO MAIS PRA CIMA */
+      .main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 60px 15px; /* ✏️ AUMENTE/DIMINUA para subir/descer o cartão */
+      }
+      .form-card {
+        width: 100%;
+        max-width: 420px; /* ✏️ LARGURA DO CARTÃO */
+        background: #fff;
+        padding: 32px 28px;
+        border-radius: 8px;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
+      .form-card h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+
+      input[type="email"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+      input[type="email"]:focus {
+        outline: none;
+        border-color: #4a0a5e;
+      }
+
+      .btn-submit {
+        background: #4a0a5e; /* ✏️ COR DO BOTÃO */
+        color: #fff;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+      }
+      .btn-submit:hover {
+        background: #370748;
+      }
+
+      .hint {
+        font-size: 13px;
+        color: #666;
+        margin-top: 12px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <!-- ✏️ LOGO: troque logo.png pelo nome da sua imagem -->
+      <img src="IMG/logo.png" alt="Logo" />
+    </header>
+
+    <div class="main">
+      <main class="form-card">
+        <h2>Informe seu e-mail</h2>
+
+        <input type="email" id="email" placeholder="Digite seu e-mail" />
+
+        <button type="button" id="continuarBtn" class="btn-submit">
+          Continuar
+        </button>
+
+        <p class="hint">
+          Você receberá atualizações do seu pedido neste e-mail.
+        </p>
+      </main>
+    </div>
+
+    <script>
+      const emailInput = document.getElementById("email");
+
+      function continuar() {
+        const email = emailInput.value.trim();
+        const valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!valido) {
+          alert("Por favor, digite um e-mail válido.");
+          emailInput.focus();
+          return;
+        }
+
+        // ✏️ PÁGINA DE DESTINO (precisa estar na mesma pasta)
+        window.location.href =
+          "explicacao.html?email=" + encodeURIComponent(email);
+      }
+
+      document
+        .getElementById("continuarBtn")
+        .addEventListener("click", continuar);
+      emailInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") continuar();
+      });
+    </script>
+  </body>
+</html>
